@@ -1,0 +1,9 @@
+import { useState } from 'react';
+import { ArrowUpRight, Check, Copy } from 'lucide-react';
+import { profile } from '../data/portfolio';
+export default function Contact() {
+  const [status,setStatus] = useState('');
+  const copy = async () => { try { await navigator.clipboard.writeText(profile.email); setStatus('Email address copied.'); } catch { setStatus('Could not copy automatically. Select the email address below to copy it.'); } };
+  return <section id="contact" className="contact-section" tabIndex={-1}><div className="container"><p className="eyebrow"><span className="section-number">05</span>LET’S CONNECT</p><div className="contact-grid"><div><h2>Have a problem<br />worth <span className="gradient-text">solving?</span></h2><p>Let’s discuss AI engineering, data analysis,<br className="desktop-break" /> or a research collaboration.</p></div><div className="contact-details"><span className="eyebrow">START A CONVERSATION</span><a className="email-link" href={'https://mail.google.com/mail/?view=cm&fs=1&to='+profile.email} target="_blank" rel="noreferrer">{profile.email}<ArrowUpRight size={22} aria-hidden="true" /></a><button className="copy-button" onClick={copy}>{status === 'Email address copied.' ? <Check size={15} aria-hidden="true" /> : <Copy size={15} aria-hidden="true" />}Copy email address</button><a className="mail-app-link" href={'mailto:'+profile.email}>Open in mail app</a><p className="copy-status" role="status">{status}</p><div className="contact-socials"><a href={profile.linkedin} target="_blank" rel="noreferrer">LinkedIn <ArrowUpRight size={15} aria-hidden="true" /></a><a href={profile.github} target="_blank" rel="noreferrer">GitHub <ArrowUpRight size={15} aria-hidden="true" /></a><a href={profile.leetcode} target="_blank" rel="noreferrer">LeetCode <ArrowUpRight size={15} aria-hidden="true" /></a></div><a className="phone-link" href={profile.phoneHref}>{profile.phone}</a></div></div></div></section>;
+}
+
